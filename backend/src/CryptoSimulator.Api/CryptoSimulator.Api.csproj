@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <InvariantGlobalization>false</InvariantGlobalization>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Aspire service defaults for telemetry and health -->
+    <PackageReference Include="Aspire.StackExchange.Redis" Version="9.0.0" />
+    
+    <!-- MediatR for CQRS dispatch -->
+    <PackageReference Include="MediatR" Version="12.4.1" />
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="9.0.0" />
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="9.0.0" />
+    <PackageReference Include="Serilog.AspNetCore" Version="10.0.0" />
+    
+    <!-- Rate limiting -->
+    <PackageReference Include="System.Threading.RateLimiting" Version="9.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Project references following Clean Architecture -->
+    <ProjectReference Include="..\..\CryptoSimulator.ServiceDefaults\CryptoSimulator.ServiceDefaults.csproj" />
+    <ProjectReference Include="..\CryptoSimulator.Application\CryptoSimulator.Application.csproj" />
+    <ProjectReference Include="..\CryptoSimulator.Infrastructure\CryptoSimulator.Infrastructure.csproj" />
+  </ItemGroup>
+
+</Project>
