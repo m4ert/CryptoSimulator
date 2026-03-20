@@ -1,0 +1,33 @@
+<main class="app-container">
+  @if (authStore.isAuthenticated()) {
+    <nav class="navbar">
+      <div class="nav-brand">
+        <span class="logo">⚡</span>
+        <span class="brand-text">CryptoMonitor</span>
+      </div>
+      
+      <div class="nav-links">
+        <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">Dashboard</a>
+        <a routerLink="/watchlist" routerLinkActive="active">Watchlist</a>
+      </div>
+
+      <div class="user-menu">
+        <span class="user-name">{{ authStore.user()?.displayName }}</span>
+        <button class="logout-btn" (click)="authStore.logout()">Sign Out</button>
+      </div>
+    </nav>
+  }
+
+  <div class="content">
+    <router-outlet />
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container">
+    @for (toast of toastService.toasts(); track toast.id) {
+      <div class="toast" [class]="toast.type" (click)="toastService.remove(toast.id)">
+        {{ toast.message }}
+      </div>
+    }
+  </div>
+</main>

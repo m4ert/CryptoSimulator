@@ -1,0 +1,4 @@
+<div class="connection-status" [class]="statusClass()">
+    <span class="pulse" [class.animate]="shouldAnimate()"></span>
+    <span class="text">{{ statusText() }}</span>
+</div>

@@ -1,0 +1,11 @@
+﻿**/bin/
+**/dist/
+**/obj/
+**/.vs/
+**/.idea/
+*.csproj.user
+*.Development.json
+*.user
+
+**/.angular/
+**/node_modules/

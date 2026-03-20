@@ -1,0 +1,48 @@
+<div class="dashboard">
+    <!-- Header Section -->
+    <header class="dashboard-header">
+        <div class="header-content">
+            <div class="title-section">
+                <h1 class="title">
+                    <span class="title-icon">📈</span>
+                    Crypto Price Monitor
+                </h1>
+                <p class="subtitle">Real-time cryptocurrency prices powered by SignalR</p>
+            </div>
+
+            <div class="status-section">
+                <app-connection-status [status]="connectionStatus()" />
+                <span class="price-count">
+                    {{ priceCount() }} cryptos tracked
+                </span>
+            </div>
+        </div>
+
+        <!-- Gradient line below header -->
+        <div class="header-gradient"></div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="dashboard-content">
+        @if (prices().length === 0) {
+        <div class="empty-state">
+            <div class="loader"></div>
+            <p>Waiting for price data...</p>
+        </div>
+        } @else {
+        <div class="price-grid">
+            @for (crypto of prices(); track crypto.symbol) {
+            <app-crypto-card [crypto]="crypto" [isRecentlyUpdated]="isRecentlyUpdated(crypto.symbol)" />
+            }
+        </div>
+        }
+    </main>
+
+    <!-- Footer -->
+    <footer class="dashboard-footer">
+        <p class="tech-stack">
+            Built with <strong>.NET Aspire</strong> • <strong>SignalR</strong> • <strong>Angular Signals</strong> •
+            <strong>Zoneless</strong>
+        </p>
+    </footer>
+</div>

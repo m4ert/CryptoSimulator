@@ -1,0 +1,10 @@
+@if (changePercent() !== null) {
+<div class="change-indicator" [class]="indicatorClass()">
+    <span class="icon">{{ icon() }}</span>
+    <span class="value">{{ absChange() | number:'1.2-2' }}%</span>
+</div>
+} @else {
+<div class="change-indicator neutral">
+    <span class="value">—</span>
+</div>
+}

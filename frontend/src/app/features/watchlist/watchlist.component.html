@@ -1,0 +1,68 @@
+<div class="watchlist-container">
+    <div class="header">
+        <h2>Your Watchlist</h2>
+        <p class="subtitle">Get notified when prices hit your targets</p>
+    </div>
+
+    <!-- Add New Alert Form -->
+    <div class="add-alert-card">
+        <h3>Add Alert</h3>
+        <form [formGroup]="alertForm" (ngSubmit)="addAlert()">
+            <div class="form-row">
+                <div class="form-group">
+                    <label>Coin</label>
+                    <select formControlName="coinId">
+                        <option value="BTC">Bitcoin (BTC)</option>
+                        <option value="ETH">Ethereum (ETH)</option>
+                        <option value="SOL">Solana (SOL)</option>
+                        <option value="ADA">Cardano (ADA)</option>
+                        <option value="DOT">Polkadot (DOT)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Condition</label>
+                    <select formControlName="condition">
+                        <option value="Above">Price goes above</option>
+                        <option value="Below">Price goes below</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Target Price ($)</label>
+                    <input type="number" formControlName="targetPrice" placeholder="50000">
+                </div>
+
+                <button type="submit" [disabled]="alertForm.invalid">Add Alert</button>
+            </div>
+        </form>
+    </div>
+
+    <!-- List of Alerts -->
+    <div class="alerts-list">
+        @if (isLoading()) {
+        <div class="loading">Loading alerts...</div>
+        } @else if (items().length === 0) {
+        <div class="empty-state">No alerts set yet. Add one above!</div>
+        } @else {
+        @for (item of items(); track item.id) {
+        <div class="alert-item">
+            <div class="alert-info">
+                <span class="coin">{{ item.coinId }}</span>
+                <span class="condition">
+                    {{ item.condition === 'Above' ? '↑' : '↓' }}
+                    {{ item.condition }}
+                    {{ item.targetPrice | currency }}
+                </span>
+                <span class="status" [class.active]="item.isActive">
+                    {{ item.isActive ? 'Active' : 'Triggered' }}
+                </span>
+            </div>
+            <button class="delete-btn" (click)="deleteAlert(item.id)">
+                ×
+            </button>
+        </div>
+        }
+        }
+    </div>
+</div>

@@ -1,0 +1,7 @@
+<div class="price-badge" [class]="directionClass()">
+    <span class="currency">{{ currency() }}</span>
+    <span class="amount">{{ price() | number:'1.2-4' }}</span>
+    @if (showDirection() && direction() !== 'unchanged') {
+    <span class="direction-icon">{{ directionIcon() }}</span>
+    }
+</div>

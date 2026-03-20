@@ -1,0 +1,38 @@
+<div class="auth-container">
+    <div class="auth-card">
+        <h2>Welcome Back</h2>
+        <p class="subtitle">Sign in to monitor your assets</p>
+
+        <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input id="email" type="email" formControlName="email" placeholder="Enter your email">
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input id="password" type="password" formControlName="password" placeholder="Enter your password">
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" [disabled]="loginForm.invalid || authStore.isLoading()">
+                    @if (authStore.isLoading()) {
+                    Loading...
+                    } @else {
+                    Sign In
+                    }
+                </button>
+            </div>
+
+            @if (authStore.error()) {
+            <div class="error-message">
+                {{ authStore.error() }}
+            </div>
+            }
+
+            <div class="footer-links">
+                <p>Don't have an account? <a routerLink="/register">Sign up</a></p>
+            </div>
+        </form>
+    </div>
+</div>
